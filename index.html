@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="记录任务前此刻的焦虑、压力及过去两周的焦虑和抑郁症状，结果由浏览器生成 PDF。">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<title>实验前心理状态问卷 · 试填版</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://yrurtucrbvxkisktefqn.supabase.co; form-action 'none'; base-uri 'none'">
+<title>实验前心理状态问卷</title>
 <style>
 :root{color-scheme:light;--ink:#18382f;--ink2:#39594d;--accent:#195b43;--paper:#f6f3e9;--line:#d5ded2;--soft:#e7eee1;--white:#fffdf7;--small:#597067;--alert:#8b362b}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}
@@ -32,13 +32,13 @@ fieldset{padding:0;margin:0 0 19px;border:0;min-width:0}legend{padding:0;margin-
 @media(max-width:570px){main{padding:15px 12px 28px}.mast{margin-bottom:18px}.tag{display:none}.progress{font-size:13px;margin-bottom:15px}.card{border-radius:16px}.blocks,.meta{grid-template-columns:1fr;gap:12px}.choices.scale{grid-template-columns:repeat(6,minmax(0,1fr))}.choices.words{grid-template-columns:repeat(2,minmax(0,1fr))}.results{grid-template-columns:1fr}.result span{display:inline;margin-right:10px}.result small{display:inline;margin-left:10px}}
 </style></head>
 <body><main>
-<header class="mast"><div class="brand"><span class="mark" aria-hidden="true">＋</span>实验问卷 · 试填版</div><div class="tag">答卷仅在当前设备处理</div></header>
+<header class="mast"><div class="brand"><span class="mark" aria-hidden="true">＋</span><span id="modeTitle">实验问卷</span></div><div class="tag">答卷仅在当前设备处理</div></header>
 <nav id="progress" class="progress" aria-label="问卷进度"><span id="p1" aria-current="step">01 研究说明</span><span id="p2">02 填写问卷</span><span id="p3">03 查看结果</span></nav>
 <section class="card" id="intro" aria-labelledby="introTitle">
 <div class="eyebrow">研究参与说明</div><h1 id="introTitle" tabindex="-1">实验前心理状态问卷</h1>
-<p class="lead">本页只演示 6 题的作答、计分和 PDF 下载。请用虚构的分数试填，不填写真实研究资料。结果不用于诊断。</p>
-<p id="introCode" style="font-weight:750;color:var(--accent)"></p><p class="err" id="badLink" role="alert" hidden>参与者编号无效，请向实验人员索取正确链接。</p><div class="blocks"><div><h3>自愿参与</h3><p>没有标准答案。你可以随时关闭页面，不必说明原因。如有问题，可先向现场研究人员询问。</p></div><div><h3>答卷不上传</h3><p>网页不要求姓名、学号或联系方式。答卷和 PDF 仅在浏览器中处理，不上传。在线托管平台可能为安全目的记录访问 IP，但不会收到答卷。</p></div></div>
-<label class="consent"><input type="checkbox" id="agree"> <span>我知道这是试填版，不会填写真实研究资料。</span></label><button id="begin" type="button" disabled>开始答题</button>
+<p id="purpose" class="lead">这份问卷用于记录实验前的即时焦虑、压力及近两周的焦虑和抑郁症状，共 6 题，不用于诊断。</p>
+<p id="introCode" style="font-weight:750;color:var(--accent)"></p><p class="err" id="badLink" role="alert" hidden>参与者编号无效，请向实验人员索取正确链接。</p><div class="blocks"><div><h3>自愿参与</h3><p>没有标准答案。你可以随时关闭页面，不必说明原因。如有问题，可先向现场研究人员询问。</p></div><div><h3>答卷不上传</h3><p>网页不要求姓名、学号或联系方式。答完后只向发号服务发送随机请求编号，不发送答卷或 PDF。PDF 在本机生成，请交给实验人员。托管平台可能记录访问 IP。</p></div></div>
+<label class="consent"><input type="checkbox" id="agree"> <span id="consentCopy">我已阅读说明，愿意填写问卷，并将生成的 PDF 交给实验人员。</span></label><button id="begin" type="button" disabled>开始答题</button> <a id="demoLink" href="?demo=1" style="display:inline-block;margin:8px 0 0 12px">先试填（不领号）</a>
 </section>
 <section class="card" id="survey" hidden aria-labelledby="surveyTitle">
 <div class="eyebrow">按实际感受作答</div><h1 id="surveyTitle" tabindex="-1">填写问卷</h1>
@@ -51,50 +51,52 @@ fieldset{padding:0;margin:0 0 19px;border:0;min-width:0}legend{padding:0;margin-
 <p class="err" id="formError" role="alert" tabindex="-1" hidden></p></form></section>
 <section class="card" id="result" hidden aria-labelledby="resultTitle">
 <div class="eyebrow">已完成 6 题</div><h1 id="resultTitle" tabindex="-1">你的结果表</h1>
-<p class="lead">演示 PDF 已生成，不会发送给实验人员。四项分数分别记录，不合并成总分。</p>
+<p class="lead"><span id="resultNotice">PDF 已生成，请保存文件并交给实验人员。</span> 四项分数分别记录，不合并成总分。</p>
 <p style="font-weight:750;color:var(--accent)" id="resultCode"></p><div class="results">
 <div class="result"><span>即时焦虑</span><strong id="anxietyScore">0</strong><small>满分 10</small></div>
 <div class="result"><span>即时压力</span><strong id="stressScore">0</strong><small>满分 10</small></div>
 <div class="result"><span>近两周焦虑症状</span><strong id="recentAnxietyScore">0</strong><small>GAD-2，满分 6</small></div>
 <div class="result"><span>近两周抑郁症状</span><strong id="recentDepressionScore">0</strong><small>PHQ-2，满分 6</small></div></div>
-<p class="quiet">这不是诊断结果。网页只生成演示文件，不提交任何答卷。请不要把结果发到公开群聊。</p>
+<p class="quiet">这不是诊断结果。网页不会自动上传文件或答卷。请不要把结果发到公开群聊。</p>
 <div class="buttons"><button id="pdf" type="button">重新下载 PDF</button><button id="openPdf" class="secondary" type="button">打开 PDF 预览</button><button id="edit" class="secondary" type="button">返回修改</button><button id="restart" class="secondary" type="button">清空重填</button></div>
 <p id="downloadStatus" role="status" aria-live="polite"></p></section>
-<section class="card" id="batch" hidden>
-<div class="eyebrow">实验人员工具</div><h1>生成编号链接</h1>
-<p>每位参与者分配一条链接。同一人可在不同测量时点沿用同一编号。此页不会登记编号是否已发放，也不防止重复使用。</p>
-<form id="batchForm"><div class="meta"><label>起始编号数字<input id="firstCode" type="number" min="1" max="999999" step="1" value="1" required></label><label>生成条数<input id="codeCount" type="number" min="1" max="100" step="1" value="20" required></label></div>
-<div class="buttons"><button type="submit">生成链接</button><button class="secondary" type="button" id="copyLinks" hidden>复制全部链接</button></div>
-<label for="batchOutput" id="batchLabel" hidden>编号和链接</label><textarea id="batchOutput" readonly hidden spellcheck="false" style="display:block;width:100%;min-height:200px;margin:12px 0;padding:10px"></textarea>
-</form><p id="batchStatus" role="status" aria-live="polite"></p><a href="./">返回问卷</a></section><noscript><p class="err">当前浏览器关闭了 JavaScript，无法计算和生成结果表。</p></noscript>
-<p class="footer">试填演示 · 不收集答卷 · 非诊断</p></main>
+<noscript><p class="err">当前浏览器关闭了 JavaScript，无法计算和生成结果表。</p></noscript>
+<p class="footer">不上传答卷 · 非诊断</p></main>
 <script>
 'use strict';
 const get=id=>document.getElementById(id);
-function readCode(search){
- const values=new URLSearchParams(search).getAll('id');
- if(!values.length)return 'DEMO';
- if(values.length!==1||!/^P\d{3,6}$/i.test(values[0]))return '';
- const n=Number(values[0].slice(1));return n>0?'P'+String(n).padStart(3,'0'):'';
+const params=new URLSearchParams(location.search);
+const demoMode=params.get('demo')==='1'||params.has('links')||params.has('id');
+const codeField=get('code');
+codeField.value=demoMode?'DEMO':'完成后自动分配';
+get('introCode').textContent=demoMode?'试填模式：不占用正式编号。':'所有人使用同一链接，答完后由系统统一发号。';
+if(demoMode){
+ get('modeTitle').textContent='实验问卷 · 试填版';
+ get('purpose').textContent='试填用于体验 6 题作答、计分和 PDF 下载；请用虚构的分数。试填不会占用正式编号。';
+ get('consentCopy').textContent='我知道这是试填版，不会填写真实研究资料。';
+ get('resultNotice').textContent='试填 PDF 已生成，不会上传，也不占正式编号。';
+ get('demoLink').textContent='返回统一发号的问卷';get('demoLink').href='./';
 }
-const assigned=readCode(location.search),codeField=get('code');codeField.defaultValue=assigned;codeField.value=assigned;
-get('introCode').textContent=assigned==='DEMO'?'普通试填链接，不占用参与者编号。':assigned?'本次参与者编号：'+assigned:'';
-get('badLink').hidden=Boolean(assigned);
-if(new URLSearchParams(location.search).get('links')==='1'){
- get('intro').hidden=true;get('progress').hidden=true;get('batch').hidden=false;document.title='生成实验问卷编号链接';
+const supEndpoint="https://yrurtucrbvxkisktefqn.supabase.co/rest/v1/rpc/assign_psych_survey_number_20261204";
+const publishableKey="sb_publishable_hlx29SRcV4QvlwpztnP0hg_hPzl3g-L";
+let claimed=demoMode?'DEMO':null, claiming=false, receipt=null;
+const storageKey='verya-psych-numbering-receipt-v1';
+function getReceipt(){
+ if(receipt)return receipt;
+ try{receipt=sessionStorage.getItem(storageKey);}catch{}
+ if(!receipt)receipt=crypto.randomUUID();
+ try{sessionStorage.setItem(storageKey,receipt);}catch{}
+ return receipt;
 }
-get('batchForm').addEventListener('submit',e=>{
- e.preventDefault();
- const first=Number(get('firstCode').value),count=Number(get('codeCount').value),output=get('batchOutput'),status=get('batchStatus');
- if(!Number.isInteger(first)||!Number.isInteger(count)||first<1||count<1||count>100||first+count-1>999999){status.textContent='请填写有效的编号范围，每次最多生成 100 条。';return;}
- output.value=Array.from({length:count},(_,i)=>{const id='P'+String(first+i).padStart(3,'0');const u=new URL(location.origin+location.pathname);u.searchParams.set('id',id);return id+'  '+u.href;}).join('\n');
- output.hidden=false;get('batchLabel').hidden=false;get('copyLinks').hidden=false;status.textContent='已生成 '+count+' 条编号链接。';
-});
-get('copyLinks').addEventListener('click',async()=>{
- const output=get('batchOutput'),status=get('batchStatus');
- try{await navigator.clipboard.writeText(output.value);status.textContent='已复制全部链接。';}
- catch{output.focus();output.select();status.textContent='已选中，请手动复制。';}
-});
+function resetClaim(){claimed=demoMode?'DEMO':null;receipt=null;try{sessionStorage.removeItem(storageKey);}catch{}codeField.value=demoMode?'DEMO':'完成后自动分配';}
+async function claimCode(){
+ if(claimed)return claimed;
+ const r=await fetch(supEndpoint,{method:'POST',headers:{'apikey':publishableKey,'Content-Type':'application/json'},body:JSON.stringify({p_request_id:getReceipt()}),cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(12000)});
+ if(!r.ok)throw Error('number');
+ const value=await r.json();
+ if(typeof value!=='string'||!/^P[0-9]{3,6}$/.test(value))throw Error('number-format');
+ claimed=value;codeField.value=value;return value;
+}
 const frequency=['根本没有','有几天','一半以上的时间','几乎每天'];
 const nowQuestions=['此刻，你感到多焦虑？','此刻，你感到多大压力？'];
 const phqQuestions=['感到紧张、焦虑或不安','无法停止或控制的忧虑','做事没有兴趣或愉悦感','感觉低落、郁闷或没有希望'];
@@ -121,22 +123,26 @@ get('nowItems').append(...names.slice(0,2).map((n,i)=>item(n,nowQuestions[i],Arr
 get('phqItems').append(...names.slice(2).map((n,i)=>item(n,(i+1)+'. '+phqQuestions[i],[0,1,2,3],frequency)));
 const screens=['intro','survey','result'], headings=['introTitle','surveyTitle','resultTitle'];
 function show(step){screens.forEach((key,i)=>{get(key).hidden=i!==step;const p=get('p'+(i+1));if(i===step)p.setAttribute('aria-current','step');else p.removeAttribute('aria-current');});window.scrollTo(0,0);get(headings[step]).focus({preventScroll:true});}
-get('agree').addEventListener('input',()=>{get('begin').disabled=!get('agree').checked||!assigned;});
-get('begin').addEventListener('click',()=>{if(get('agree').checked&&assigned)show(1);});
+get('agree').addEventListener('input',()=>{get('begin').disabled=!get('agree').checked;});
+get('begin').addEventListener('click',()=>{if(get('agree').checked)show(1);});
 get('back').addEventListener('click',()=>show(0));
 let record=null, pdfURL=null;
 function clearPdf(){if(pdfURL)URL.revokeObjectURL(pdfURL);pdfURL=null;}
 get('edit').addEventListener('click',()=>{clearPdf();get('downloadStatus').textContent='';show(1);});
-get('restart').addEventListener('click',()=>{record=null;clearPdf();get('questionnaire').reset();get('agree').checked=false;get('begin').disabled=true;get('downloadStatus').textContent='';get('formError').hidden=true;show(0);});
+get('restart').addEventListener('click',()=>{record=null;clearPdf();resetClaim();get('questionnaire').reset();get('agree').checked=false;get('begin').disabled=true;get('downloadStatus').textContent='';get('formError').hidden=true;show(0);});
 function score(values){return {anxiety:values[0],stress:values[1],recentAnxiety:values[2]+values[3],recentDepression:values[4]+values[5],items:values.slice(2)};}
-get('questionnaire').addEventListener('submit',event=>{
- event.preventDefault();
+get('questionnaire').addEventListener('submit',async event=>{
+ event.preventDefault();if(claiming)return;
  const data=new FormData(event.currentTarget);
  const entries=names.map(n=>data.get(n));const missing=entries.filter(v=>v===null).length, e=get('formError');
  if(missing){e.textContent='还有 '+missing+' 题未作答，请全部选完再生成结果表。';e.hidden=false;e.focus();return;}
- const code=assigned;
- if(code&&!/^[A-Za-z0-9_-]{1,16}$/.test(code)){e.textContent='参与者编号可以留空，或仅填写 1–16 位字母、数字、下划线或连字符。';e.hidden=false;get('code').focus();return;}
- e.hidden=true;
+ e.hidden=true;claiming=true;
+ const submit=get('finish'),back=get('back');
+ submit.disabled=true;back.disabled=true;submit.textContent='正在生成结果…';
+ let code;
+ try{code=await claimCode();}
+ catch{e.textContent='暂时连不上发号服务。答案还在当前页面，请检查网络后再次点击完成。';e.hidden=false;e.focus();return;}
+ finally{claiming=false;submit.disabled=false;back.disabled=false;submit.textContent='完成答题并生成 PDF';}
  const when=new Intl.DateTimeFormat('zh-CN',{dateStyle:'medium',timeStyle:'short'}).format(new Date());
  record={...score(entries.map(Number)),code,when,phase:get('phase').value};
  get('resultCode').textContent='参与者编号：'+record.code;
@@ -160,8 +166,8 @@ function pageImage(r){
  const rect=(a,b,w,h,col)=>{x.fillStyle=col;x.fillRect(a,b,w,h);};
  const txt=(text,a,b,size=26,weight=400,col='#18382f')=>{x.font=weight+' '+size+'px '+ff;x.fillStyle=col;x.fillText(text,a,b);};
  rect(0,0,1240,1754,'#ffffff');rect(0,0,1240,13,'#195b43');
- txt('实验问卷   /   演示结果记录',84,105,25,700,'#195b43');
- txt('实验前心理状态结果表（演示）',81,182,52,750);
+ txt(demoMode?'实验问卷   /   演示结果记录':'实验问卷   /   结果记录',84,105,25,700,'#195b43');
+ txt(demoMode?'实验前心理状态结果表（演示）':'实验前心理状态结果表',81,182,52,750);
  txt('参与者编号：'+(r.code||'未填写'),84,251,26);txt('记录时间：'+r.when,84,298,26);
  txt('测量时点：'+r.phase,84,345,26);
  rect(84,384,1072,2,'#d5ded2');
