@@ -68,7 +68,7 @@ const get=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
 const demoMode=params.get('demo')==='1'||params.has('links')||params.has('id');
 const codeField=get('code');
-codeField.value=demoMode?'DEMO':'完成后自动分配';
+codeField.defaultValue=demoMode?'DEMO':'完成后自动分配';codeField.value=codeField.defaultValue;
 get('introCode').textContent=demoMode?'试填模式：不占用正式编号。':'所有人使用同一链接，答完后由系统统一发号。';
 if(demoMode){
  get('modeTitle').textContent='实验问卷 · 试填版';
