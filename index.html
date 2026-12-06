@@ -22,6 +22,7 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(31px,6vw,51px);line-height:1.16;lette
 .buttons{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}button{appearance:none;border:1px solid var(--accent);border-radius:10px;padding:11px 16px;font:inherit;font-weight:750;cursor:pointer;background:var(--accent);color:white;min-height:46px}button.secondary{background:transparent;color:var(--accent);border-color:var(--line)}button:disabled{opacity:.45;cursor:not-allowed}button:hover:not(:disabled){filter:brightness(.93)}.err{color:var(--alert);font-weight:650;margin-top:10px}.number{font-variant-numeric:tabular-nums}
 .meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 23px}.meta label{display:grid;gap:6px;font-size:14px;font-weight:700}.meta input,.meta select{border:1px solid var(--line);border-radius:8px;width:100%;min-height:44px;padding:8px;font:inherit;background:white;color:var(--ink)}
 fieldset{padding:0;margin:0 0 19px;border:0;min-width:0}legend{padding:0;margin-bottom:9px;font-weight:750}.segment{border-top:1px solid var(--line);padding-top:20px;margin-top:22px}.segment>p{font-size:14px;margin-bottom:17px;color:var(--ink2)}
+ .scale-anchors{margin:-2px 0 8px;font-size:14px;color:var(--ink2)}
 .choices{display:grid;gap:6px}.choices.scale{grid-template-columns:repeat(11,minmax(0,1fr))}.choices.words{grid-template-columns:repeat(4,minmax(0,1fr))}
 .choice{position:relative;display:flex;min-width:0}.choice input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .choice label{display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%;min-height:45px;border:1px solid var(--line);border-radius:9px;background:white;font-size:15px;line-height:1.28;color:var(--ink);text-align:center;padding:5px}
@@ -45,7 +46,7 @@ fieldset{padding:0;margin:0 0 19px;border:0;min-width:0}legend{padding:0;margin-
 <form id="questionnaire" novalidate autocomplete="off">
 <div class="meta"><label>参与者编号<input id="code" value="DEMO" aria-label="参与者编号，只读" readonly></label></div>
 <p class="lead" id="stageHint"></p>
-<div class="segment" id="immediateBlock"><h2>此刻的压力与焦虑</h2><p>每题选一个 0–10 的整数。0 = 完全没有，10 = 极强。</p><div id="nowItems"></div></div>
+<div class="segment" id="immediateBlock"><h2>此刻的压力与焦虑</h2><p>只根据你此刻的感受作答。每题选一个 0–10 的整数，两题分别评分。</p><div id="nowItems"></div></div>
 <div class="segment" id="phqBlock"><h2>过去两周的焦虑与抑郁症状（PHQ-4）</h2><p>请回顾过去两周，选择每种情况困扰你的频率。</p><div id="phqItems"></div>
 <p class="source">题项来源：<a href="https://inform-iadr.com/wp-content/uploads/2024/03/DC-TMD-Chinese-Assessment-Instruments_revised-2017_11_18.pdf#page=48" target="_blank" rel="noopener noreferrer">PHQ-4 简体中文版（第 48 页）</a>。Copyright Pfizer Inc.</p></div>
 <div class="buttons"><button type="submit" id="finish">记录本次测量</button><button type="button" class="secondary" id="back">返回说明</button></div>
@@ -98,7 +99,10 @@ async function claimCode(){
  claimed=value;codeField.value=value;return value;
 }
 const frequency=['根本没有','有几天','一半以上的时间','几乎每天'];
-const nowQuestions=['此刻，你感受到的压力有多强？','此刻，你感到有多焦虑？'];
+const nowQuestions=[
+ {text:'此刻，你觉得自己承受了多大的压力？',low:'完全没有压力',high:'压力极强'},
+ {text:'此刻，你感到多紧张或担心？',low:'完全没有',high:'非常强烈'}
+];
 const phqQuestions=['感到紧张、焦虑或不安','无法停止或控制的忧虑','做事没有兴趣或愉悦感','感觉低落、郁闷或没有希望'];
 const phaseNames=['任务前','任务后、干预前','干预后'];
 const phaseHints=['请在任务开始前作答，并完成下方一次性的 PHQ-4。','请保留本页面。等任务结束、干预尚未开始时，再按当时的感受作答。','请保留本页面。等干预结束后，再按当时的感受作答。'];
@@ -123,25 +127,30 @@ function renderPhaseResults(rows){
   area.append(p);
  });
 }
-function item(name,legend,choices,humanLabels,src,alt,num){
+function item(name,legend,choices,humanLabels,src,alt,num,anchors){
  const f=document.createElement('fieldset');f.className=src?'item':'';
  const l=document.createElement('legend');f.append(l);
  if(src){
   const n=document.createElement('span');n.className='qno';n.textContent=String(num).padStart(2,'0');l.append(n);
   const im=document.createElement('img');im.src=src;im.alt=alt;l.append(im);
  }else l.textContent=legend;
+ if(anchors){
+  const hint=document.createElement('div');hint.className='scale-anchors';hint.id=name+'-anchors';
+  hint.textContent='0＝'+anchors.low+'；10＝'+anchors.high+'。';
+  f.setAttribute('aria-describedby',hint.id);f.append(hint);
+ }
  const g=document.createElement('div');g.className='choices '+(humanLabels?'words':'scale');
  for(const score of choices){
   const wrap=document.createElement('div');wrap.className='choice';
   const input=document.createElement('input');input.type='radio';input.name=name;input.id=name+'-'+score;input.value=String(score);
   const label=document.createElement('label');label.htmlFor=input.id;label.append(String(score));
   if(humanLabels){const note=document.createElement('small');note.textContent=humanLabels[score];label.append(note);}
-  else if(score===0||score===10){input.setAttribute('aria-label',score===0?'0，完全没有':'10，极强');}
+  else if(anchors&&(score===0||score===10)){input.setAttribute('aria-label',score+'，'+(score===0?anchors.low:anchors.high));}
   wrap.append(input,label);g.append(wrap);
  }
  f.append(g);return f;
 }
-get('nowItems').append(...names.slice(0,2).map((n,i)=>item(n,nowQuestions[i],Array.from({length:11},(_,k)=>k))));
+get('nowItems').append(...names.slice(0,2).map((n,i)=>item(n,nowQuestions[i].text,Array.from({length:11},(_,k)=>k),null,null,null,null,nowQuestions[i])));
 get('phqItems').append(...names.slice(2).map((n,i)=>item(n,(i+1)+'. '+phqQuestions[i],[0,1,2,3],frequency)));
 const screens=['intro','survey','result'], headings=['introTitle','surveyTitle','resultTitle'];
 function show(step){screens.forEach((key,i)=>{get(key).hidden=i!==step;const p=get('p'+(i+1));if(i===step)p.setAttribute('aria-current','step');else p.removeAttribute('aria-current');});window.scrollTo(0,0);get(headings[step]).focus({preventScroll:true});}
