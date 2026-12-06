@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="记录三个实验时点的即时压力和焦虑，以及近两周的焦虑和抑郁症状；在本机生成 PDF。">
+<meta name="description" content="记录干预前后的即时压力和焦虑，以及近两周的焦虑和抑郁症状；在本机生成 PDF。">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://yrurtucrbvxkisktefqn.supabase.co; form-action 'none'; base-uri 'none'">
 <title>实验心理状态记录问卷</title>
@@ -37,8 +37,8 @@ fieldset{padding:0;margin:0 0 19px;border:0;min-width:0}legend{padding:0;margin-
 <nav id="progress" class="progress" aria-label="问卷进度"><span id="p1" aria-current="step">01 研究说明</span><span id="p2">02 填写问卷</span><span id="p3">03 查看结果</span></nav>
 <section class="card" id="intro" aria-labelledby="introTitle">
 <div class="eyebrow">研究参与说明</div><h1 id="introTitle" tabindex="-1">实验心理状态记录问卷</h1>
-<p id="purpose" class="lead">这份问卷在任务前、任务后且干预前、干预后分别记录此刻的压力和焦虑，并在开始时填写一次近两周的心理状态。共 10 次选择，不用于诊断。三次测量请在同一页面完成，中途不要刷新或关闭。</p>
-<p id="introCode" style="font-weight:750;color:var(--accent)"></p><p class="err" id="badLink" role="alert" hidden>参与者编号无效，请向实验人员索取正确链接。</p><div class="blocks"><div><h3>自愿参与</h3><p>没有标准答案。你可以随时关闭页面，不必说明原因。如有问题，可先向现场研究人员询问。</p></div><div><h3>答卷不上传</h3><p>网页不要求姓名、学号或联系方式。答完三次测量后只向发号服务发送随机请求编号，不发送答卷或 PDF。PDF 在本机生成，请交给实验人员。托管平台可能记录访问 IP。</p></div></div>
+<p id="purpose" class="lead">这份问卷在干预前和干预后各记录一次此刻的压力和焦虑。近两周的焦虑与抑郁症状只在干预前填写一次。共 8 次选择，不用于诊断。请用同一页面完成前后两次测量，中途不要刷新或关闭。</p>
+<p id="introCode" style="font-weight:750;color:var(--accent)"></p><p class="err" id="badLink" role="alert" hidden>参与者编号无效，请向实验人员索取正确链接。</p><div class="blocks"><div><h3>自愿参与</h3><p>没有标准答案。你可以随时关闭页面，不必说明原因。如有问题，可先向现场研究人员询问。</p></div><div><h3>答卷不上传</h3><p>网页不要求姓名、学号或联系方式。答完两次测量后只向发号服务发送随机请求编号，不发送答卷或 PDF。PDF 在本机生成，请交给实验人员。托管平台可能记录访问 IP。</p></div></div>
 <label class="consent"><input type="checkbox" id="agree"> <span id="consentCopy">我已阅读说明，愿意填写问卷，并将生成的 PDF 交给实验人员。</span></label><button id="begin" type="button" disabled>开始答题</button> <a id="demoLink" href="?demo=1" style="display:inline-block;margin:8px 0 0 12px">先试填（不领号）</a>
 </section>
 <section class="card" id="survey" hidden aria-labelledby="surveyTitle">
@@ -52,7 +52,7 @@ fieldset{padding:0;margin:0 0 19px;border:0;min-width:0}legend{padding:0;margin-
 <div class="buttons"><button type="submit" id="finish">记录本次测量</button><button type="button" class="secondary" id="back">返回说明</button></div>
 <p class="err" id="formError" role="alert" tabindex="-1" hidden></p></form></section>
 <section class="card" id="result" hidden aria-labelledby="resultTitle">
-<div class="eyebrow">已完成三次测量</div><h1 id="resultTitle" tabindex="-1">你的结果表</h1>
+<div class="eyebrow">已完成两次测量</div><h1 id="resultTitle" tabindex="-1">你的结果表</h1>
 <p class="lead"><span id="resultNotice">PDF 已生成，请保存文件并交给实验人员。</span> 压力、焦虑与 PHQ-4 分开记录，不合并成总分。</p>
 <p style="font-weight:750;color:var(--accent)" id="resultCode"></p><div class="results">
 <div class="result"><span>近两周焦虑症状</span><strong id="recentAnxietyScore">0</strong><small>GAD-2，满分 6</small></div>
@@ -73,7 +73,7 @@ codeField.defaultValue=demoMode?'DEMO':'完成后自动分配';codeField.value=c
 get('introCode').textContent=demoMode?'试填模式：不占用正式编号。':'所有人使用同一链接，答完后由系统统一发号。';
 if(demoMode){
  get('modeTitle').textContent='实验问卷 · 试填版';
- get('purpose').textContent='试填可连续体验三次测量和 PDF 下载，无需等待。请用虚构分数；不会占用正式编号。';
+ get('purpose').textContent='试填可连续体验两次测量和 PDF 下载，无需等待。请用虚构分数；不会占用正式编号。';
  get('consentCopy').textContent='我知道这是试填版，不会填写真实研究资料。';
  get('resultNotice').textContent='试填 PDF 已生成，不会上传，也不占正式编号。';
  get('demoLink').textContent='返回统一发号的问卷';get('demoLink').href='./';
@@ -104,17 +104,17 @@ const nowQuestions=[
  {text:'此刻，你感到多紧张或担心？',low:'完全没有',high:'非常强烈'}
 ];
 const phqQuestions=['感到紧张、焦虑或不安','无法停止或控制的忧虑','做事没有兴趣或愉悦感','感觉低落、郁闷或没有希望'];
-const phaseNames=['任务前','任务后、干预前','干预后'];
-const phaseHints=['请在任务开始前作答，并完成下方一次性的 PHQ-4。','请保留本页面。等任务结束、干预尚未开始时，再按当时的感受作答。','请保留本页面。等干预结束后，再按当时的感受作答。'];
+const phaseNames=['干预前','干预后'];
+const phaseHints=['请在干预开始前作答，并完成下方一次性的 PHQ-4。','请保留本页面。等干预结束后，再按此刻的感受作答。'];
 const names=['stress','anxiety','phq1','phq2','phq3','phq4'];
 let stage=0, measurements=[], baseline=null;
 const timeLabel=()=>new Intl.DateTimeFormat('zh-CN',{dateStyle:'medium',timeStyle:'medium',hour12:false}).format(new Date());
 function renderStage(){
- get('surveyTitle').textContent=(stage+1)+' / 3  '+phaseNames[stage];
+ get('surveyTitle').textContent=(stage+1)+' / '+phaseNames.length+'  '+phaseNames[stage];
  get('stageHint').textContent=demoMode?'试填：可直接填写本阶段，无需等待。':phaseHints[stage];
  get('phqBlock').hidden=stage!==0;
  get('back').hidden=stage!==0;
- get('finish').textContent=stage===2?'完成并生成 PDF':'记录本次测量';
+ get('finish').textContent=stage===phaseNames.length-1?'完成并生成 PDF':'记录干预前评分';
  get('formError').hidden=true;
  show(1);
 }
@@ -170,7 +170,7 @@ get('questionnaire').addEventListener('submit',async event=>{
  const previous=measurements[stage];
  const [stress,anxiety]=values;
  measurements[stage]={stress,anxiety,when:previous&&previous.stress===stress&&previous.anxiety===anxiety?previous.when:timeLabel()};
- if(stage<2){
+ if(stage<phaseNames.length-1){
   stage++;
   get('nowItems').querySelectorAll('input').forEach(input=>{input.checked=false;});
   renderStage();
@@ -211,7 +211,7 @@ function pageImage(r){
  txt(demoMode?'实验心理状态结果表（演示）':'实验心理状态结果表',81,182,52,750);
  txt('参与者编号：'+r.code,84,251,26);txt('生成时间：'+r.when,84,298,26);
  rect(84,331,1072,2,'#d5ded2');
- txt('三次即时自评（0–10 分）',85,397,32,700);
+ txt('干预前后即时自评（0–10 分）',85,397,32,700);
  rect(84,430,1072,56,'#195b43');
  [['测量时点',104],['记录时间（本地）',423],['压力',855],['焦虑',1001]].forEach(([t,x])=>txt(t,x,466,23,700,'#ffffff'));
  r.measurements.forEach((row,i)=>{const y=490+i*77;rect(84,y,1072,72,i%2===0?'#ecf3e9':'#ffffff');txt(phaseNames[i],104,y+44,26,700);txt(row.when,423,y+44,23);txt(String(row.stress),855,y+44,26,700);txt(String(row.anxiety),1001,y+44,26,700);});
@@ -220,7 +220,7 @@ function pageImage(r){
  txt('抑郁症状（PHQ-2）：'+r.recentDepression+' / 6',630,875,26,700);
  r.items.forEach((v,i)=>{const y=916+i*67;rect(84,y,1072,62,i%2===0?'#ecf3e9':'#ffffff');txt('PHQ-4 第 '+(i+1)+' 题',104,y+40,24);txt(v+' / 3  ·  '+frequency[v],666,y+40,24);});
  rect(84,1240,1072,2,'#d5ded2');
- txt('PHQ-4 仅在任务前填写：前两题与后两题分别相加。',85,1301,24);
+ txt('PHQ-4 仅在干预前填写：前两题与后两题分别相加。',85,1301,24);
  txt('即时评分分别记录，不合并为总分。仅供科研记录，不作诊断。',85,1353,24);
  txt('PDF 在浏览器内生成，未通过本问卷上传。',85,1609,23,400,'#39594d');
  return c;
